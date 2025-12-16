@@ -1,0 +1,20 @@
+# kubectl taint nodes nodename dedicated=groupName:NoSchedule
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-with-selector
+spec:
+  nodeSelector:
+    disktype: ssd
+  containers:
+  - name: nginx
+    image: nginx
+    imagePullPolicy: always
+    tolerations:
+      - key: "key"
+        operator: "Equal"
+        value: "value"
+        effect: "NoSchedule"
+
+
+# command kubectl taint nodes <node-name> key=value:NoSchedule

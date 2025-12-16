@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: with-node-affinity
+spec:
+  affinity:
+    nodeAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: hardware
+            operator: In #NotIn --> node antiaffinity
+            values:
+            - gpu
+      # preferredDuringSchedulingIgnoredDuringExecution:
+      #   preference:
+      #     matchExpressions:
+      #     - key: another-node-label-key
+      #       operator: In
+      #       values:
+      #       - another-node-label-value
+  containers:
+  - name: with-node-affinity
+    image: nginx
+
+# kubectl label <name node> hrdware=gpu
+
+# kubectl label node <node-name> <key>=<value>
